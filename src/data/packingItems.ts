@@ -11,6 +11,7 @@ export const packingItemTemplates: PackingItemTemplate[] = [
       '冬天裹着这床被子，就能闻到阳光和老家院子的味道。',
     ],
     emoji: '🛏️',
+    capacity: 4,
   },
   {
     id: 'p2',
@@ -22,6 +23,7 @@ export const packingItemTemplates: PackingItemTemplate[] = [
       '里面藏着第一张三好学生奖状的碎片，还有同桌送的半块橡皮。',
     ],
     emoji: '📐',
+    capacity: 1,
   },
   {
     id: 'p3',
@@ -33,6 +35,7 @@ export const packingItemTemplates: PackingItemTemplate[] = [
       '照片边角已经卷了，妈妈说下次搬家一定要去塑封一下。',
     ],
     emoji: '🖼️',
+    capacity: 1,
   },
   {
     id: 'p4',
@@ -44,6 +47,7 @@ export const packingItemTemplates: PackingItemTemplate[] = [
       '小时候我偷偷拿螺丝刀拆玩具，被爸爸发现了也没骂我，只是笑着教我怎么用。',
     ],
     emoji: '🧰',
+    capacity: 4,
   },
   {
     id: 'p5',
@@ -55,6 +59,7 @@ export const packingItemTemplates: PackingItemTemplate[] = [
       '校服袖子上有我画的卡通画，老师说我，但我觉得这样才好看。',
     ],
     emoji: '👕',
+    capacity: 2,
   },
   {
     id: 'p6',
@@ -66,6 +71,7 @@ export const packingItemTemplates: PackingItemTemplate[] = [
       '翻开就能闻到酱油和葱花的味道，那是家的味道。',
     ],
     emoji: '📖',
+    capacity: 1,
   },
   {
     id: 'p7',
@@ -77,6 +83,7 @@ export const packingItemTemplates: PackingItemTemplate[] = [
       '每次搬家，我都要先确认足球在不在车上。这是我和朋友们的约定。',
     ],
     emoji: '⚽',
+    capacity: 2,
   },
   {
     id: 'p8',
@@ -88,6 +95,7 @@ export const packingItemTemplates: PackingItemTemplate[] = [
       '每天往里放一块钱，有时候是五毛。小猪越来越沉，我的愿望也越来越近。',
     ],
     emoji: '🐷',
+    capacity: 1,
   },
   {
     id: 'p9',
@@ -99,6 +107,7 @@ export const packingItemTemplates: PackingItemTemplate[] = [
       '我想成为路飞那样的人，不管在哪里都能交到朋友，都能笑着往前冲。',
     ],
     emoji: '📚',
+    capacity: 2,
   },
   {
     id: 'p10',
@@ -110,6 +119,7 @@ export const packingItemTemplates: PackingItemTemplate[] = [
       '在这张桌上，我写完了小学六年的作业，也偷偷写过给隔壁班女生的小纸条。',
     ],
     emoji: '🪑',
+    capacity: 4,
   },
   {
     id: 'p11',
@@ -121,6 +131,7 @@ export const packingItemTemplates: PackingItemTemplate[] = [
       '现在没人玩弹珠了，但我还是带着它们。这是我的童年奖杯。',
     ],
     emoji: '🔮',
+    capacity: 1,
   },
   {
     id: 'p12',
@@ -132,5 +143,14 @@ export const packingItemTemplates: PackingItemTemplate[] = [
       '妈妈说它是家里的老功臣，每次煮好饭都会拍拍它说"辛苦了老伙计"。',
     ],
     emoji: '🍚',
+    capacity: 2,
   },
 ]
+
+export const sizeToCapacity: Record<string, number> = {
+  small: 1,
+  medium: 2,
+  large: 4,
+}
+
+export const MAX_CAPACITY = 20

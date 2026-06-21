@@ -28,6 +28,7 @@ export interface PackingItemTemplate {
   size: ItemSize
   memoryPrompts: string[]
   emoji: string
+  capacity: number
 }
 
 export interface PackedItem {
@@ -40,6 +41,7 @@ export interface PackedItem {
   emoji: string
   gridX: number
   gridY: number
+  capacity: number
 }
 
 export interface MovingRecord {
@@ -49,6 +51,7 @@ export interface MovingRecord {
   moveDate: string
   description: string
   items: PackedItem[]
+  totalCapacity?: number
 }
 
 export interface CityFragment {

@@ -9,6 +9,36 @@ import type {
   PackedItem,
 } from '@/types'
 import { cityStories as initialCityStories } from '@/data/cityStories'
+import { sizeToCapacity } from '@/data/packingItems'
+
+const migratePackedItem = (item: any): PackedItem => {
+  if (item.capacity !== undefined) return item
+  return {
+    ...item,
+    capacity: sizeToCapacity[item.size] ?? 1,
+  }
+}
+
+const migrateMovingRecord = (record: any): MovingRecord => {
+  const migratedItems = record.items.map(migratePackedItem)
+  if (record.totalCapacity !== undefined) {
+    return { ...record, items: migratedItems }
+  }
+  const totalCapacity = migratedItems.reduce(
+    (sum: number, item: PackedItem) => sum + (item.capacity ?? 1),
+    0,
+  )
+  return {
+    ...record,
+    items: migratedItems,
+    totalCapacity,
+  }
+}
+
+const migrateCurrentPackingItems = (items: any[]): PackedItem[] => {
+  if (!items || items.length === 0) return []
+  return items.map(migratePackedItem)
+}
 
 interface AppState {
   profile: UserProfile
@@ -57,6 +87,17 @@ export const useAppStore = create<AppState>()(
     }),
     {
       name: 'street-museum-storage',
+      migrate: (persistedState: any, version: number) => {
+        if (!persistedState) return persistedState
+        const state = persistedState as any
+        if (state.movingRecords && Array.isArray(state.movingRecords)) {
+          state.movingRecords = state.movingRecords.map(migrateMovingRecord)
+        }
+        if (state.currentPackingItems && Array.isArray(state.currentPackingItems)) {
+          state.currentPackingItems = migrateCurrentPackingItems(state.currentPackingItems)
+        }
+        return state
+      },
     },
   ),
 )

@@ -1,9 +1,23 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { ArrowLeft, Package, Calendar, MapPin } from 'lucide-react'
+import { ArrowLeft, Package, Calendar, MapPin, Box } from 'lucide-react'
 import PageWrapper from '@/components/PageWrapper'
 import Tape from '@/components/Tape'
 import { useAppStore } from '@/store/useAppStore'
+import { sizeToCapacity, MAX_CAPACITY } from '@/data/packingItems'
+import type { MovingRecord } from '@/types'
+
+const calculateRecordCapacity = (record: MovingRecord): number => {
+  if (record.totalCapacity !== undefined) {
+    return record.totalCapacity
+  }
+  return record.items.reduce((sum, item) => {
+    if (item.capacity !== undefined) {
+      return sum + item.capacity
+    }
+    return sum + (sizeToCapacity[item.size] ?? 1)
+  }, 0)
+}
 
 export default function TimelinePage() {
   const movingRecords = useAppStore((state) => state.movingRecords)
@@ -45,6 +59,8 @@ export default function TimelinePage() {
           <div className="space-y-10">
             {movingRecords.map((record, index) => {
               const isLeft = index % 2 === 0
+              const usedCapacity = calculateRecordCapacity(record)
+              const capacityPercent = Math.round((usedCapacity / MAX_CAPACITY) * 100)
               return (
                 <motion.div
                   key={record.id}
@@ -82,6 +98,32 @@ export default function TimelinePage() {
                           <span className="text-ink-black/70">{record.toAddress}</span>
                         </div>
 
+                        <div className="mb-3">
+                          <div className="flex items-center gap-2 text-sm font-bold text-ink-black/70 mb-1">
+                            <Box size={14} />
+                            纸箱容量
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <div className="flex-1 h-3 bg-wall-cream border-2 border-ink-black overflow-hidden">
+                              <motion.div
+                                className={`h-full ${
+                                  capacityPercent >= 90
+                                    ? 'bg-neon-pink'
+                                    : capacityPercent >= 70
+                                      ? 'bg-neon-orange'
+                                      : 'bg-alley-green'
+                                }`}
+                                initial={{ width: 0 }}
+                                animate={{ width: `${capacityPercent}%` }}
+                                transition={{ duration: 0.5, delay: index * 0.1 }}
+                              />
+                            </div>
+                            <span className="text-xs font-bold text-ink-black">
+                              {usedCapacity}/{MAX_CAPACITY}
+                            </span>
+                          </div>
+                        </div>
+
                         <p className="text-ink-black/60 text-sm mb-4">{record.description}</p>
 
                         <div className="border-t-2 border-dashed border-ink-black/20 pt-3">
@@ -99,6 +141,9 @@ export default function TimelinePage() {
                               >
                                 <span>{item.emoji}</span>
                                 <span className="truncate max-w-[80px]">{item.name}</span>
+                                <span className="text-[10px] opacity-60">
+                                  +{item.capacity ?? sizeToCapacity[item.size] ?? 1}
+                                </span>
                               </motion.div>
                             ))}
                           </div>
